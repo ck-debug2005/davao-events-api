@@ -5,10 +5,7 @@ const app = new Hono()
 
 // Home endpoint
 app.get('/', (c) => {
-  return c.json({
-    message: 'Welcome to Davao Events API!',
-    status: 'success',
-  })
+  return c.text('Hello kerwin!')
 })
 
 // Events endpoint
@@ -48,10 +45,13 @@ app.get('/api/weather', async (c) => {
     )
 
     if (!response.ok) {
-      return c.json({
-        status: 'error',
-        message: 'Unable to fetch weather data',
-      }, 502)
+      return c.json(
+        {
+          status: 'error',
+          message: 'Unable to fetch weather data',
+        },
+        502
+      )
     }
 
     const data = await response.json()
@@ -62,12 +62,14 @@ app.get('/api/weather', async (c) => {
       data,
     })
   } catch (error) {
-    return c.json({
-      status: 'error',
-      message: 'Weather service unavailable',
-    }, 500)
+    return c.json(
+      {
+        status: 'error',
+        message: 'Weather service unavailable',
+      },
+      500
+    )
   }
 })
 
 export default app
-
