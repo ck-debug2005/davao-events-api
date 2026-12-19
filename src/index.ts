@@ -5,7 +5,7 @@ const app = new Hono()
 
 // Home endpoint
 app.get('/', (c) => {
-  return c.text('Hello ken!')
+  return c.text('Hello kn!')
 })
 
 // Events endpoint
